@@ -1,6 +1,6 @@
-# Query Filter
+# Query Filters
 
-@comodinx/query-filter is a module for parsing filters in string to object.
+@comodinx/query-filters is a module for parsing filters in string to object.
 
 ## Index
 
