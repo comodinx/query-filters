@@ -94,7 +94,7 @@ parser.parse('active eq 1,description my-operator casa');
 
 #### Configuration mapper
 
-Inspired to use in combination with **steplix-database**
+Inspired to use in combination with **@comodinx/sequelize**
 
 ```js
 const { Parser, Mappers } = require('@comodinx/query-filters');
@@ -106,9 +106,9 @@ parser.parse('active eq 1,description li %casa');
 // { "active": { "=": "1" }, "description": { "LIKE": "%casa" } }
 ```
 
-Complete example with **steplix-database**
+Complete example with **@comodinx/sequelize**
 ```js
-const { Database, Query } = require('steplix-database');
+const { Database, Query } = require('@comodinx/sequelize');
 const { Parser, Mappers } = require('@comodinx/query-filters');
 const db = new Database({
   host: 'localhost',
