@@ -15,5 +15,5 @@ module.exports = {
     be: 'BETWEEN',
     nb: 'NOT BETWEEN',
     is: 'IS',
-    no: 'NOT IS'
+    no: 'IS NOT'
 };
