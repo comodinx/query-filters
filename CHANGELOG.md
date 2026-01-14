@@ -10,3 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Initial versión
+
+## [0.1.0] - 2026-01-14
+
+#### Add support for more complext filter sintax.
+
+- Add support for AND, OR and GROUPS has been added for broader filtering capabilities.

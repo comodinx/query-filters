@@ -1,0 +1,15 @@
+export declare const exactEqual = "ee";
+export declare const equal = "eq";
+export declare const notEqual = "ne";
+export declare const greaterThan = "gt";
+export declare const greaterThanOrEqual = "ge";
+export declare const lessThan = "lt";
+export declare const lessThanOrEqual = "le";
+export declare const like = "li";
+export declare const notLike = "nl";
+export declare const includes = "in";
+export declare const notIncludes = "ni";
+export declare const between = "be";
+export declare const notBetween = "nb";
+export declare const isNull = "is";
+export declare const isNotNull = "no";

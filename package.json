@@ -1,12 +1,15 @@
 {
   "name": "@comodinx/query-filters",
-  "version": "0.0.3",
+  "version": "1.0.0",
   "description": "@comodinx/query-filters is a module for parsing filters in string to object.",
-  "main": "index.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
-    "lint": "node_modules/.bin/eslint core tests",
-    "lint-fix": "node_modules/.bin/eslint --fix core tests",
-    "test": "NODE_ENV=testing mocha --file './tests/setup.js' --reporter spec --recursive tests/**/*.test.js"
+    "build": "tsc -p .",
+    "clean": "tsc --build --clean ./types",
+    "prepare": "if [ \"$HUSKY\" != \"0\" ]; then husky; fi",
+    "lint": "eslint --fix ./core ./tests",
+    "test": "NODE_ENV=testing node --import tsx --test tests/**/*.test.ts"
   },
   "homepage": "https://gitlab.com/comodinx/query-filters#readme",
   "repository": {
@@ -26,13 +29,18 @@
     "comodinx"
   ],
   "devDependencies": {
-    "chai": "^4.2.0",
-    "eslint": "^6.6.0",
-    "eslint-config-standard": "^14.1.0",
-    "eslint-plugin-import": "^2.18.2",
-    "eslint-plugin-node": "^10.0.0",
-    "eslint-plugin-promise": "^4.2.1",
-    "eslint-plugin-standard": "^4.0.1",
-    "mocha": "^6.2.2"
+    "@types/node": "^25.0.8",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-prettier": "^5.5.5",
+    "eslint-plugin-promise": "^6.6.0",
+    "eslint-plugin-standard": "^4.1.0",
+    "husky": "^9.1.7",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.53.0"
   }
 }

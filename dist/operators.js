@@ -1,0 +1,18 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.isNotNull = exports.isNull = exports.notBetween = exports.between = exports.notIncludes = exports.includes = exports.notLike = exports.like = exports.lessThanOrEqual = exports.lessThan = exports.greaterThanOrEqual = exports.greaterThan = exports.notEqual = exports.equal = exports.exactEqual = void 0;
+exports.exactEqual = "ee";
+exports.equal = "eq";
+exports.notEqual = "ne";
+exports.greaterThan = "gt";
+exports.greaterThanOrEqual = "ge";
+exports.lessThan = "lt";
+exports.lessThanOrEqual = "le";
+exports.like = "li";
+exports.notLike = "nl";
+exports.includes = "in";
+exports.notIncludes = "ni";
+exports.between = "be";
+exports.notBetween = "nb";
+exports.isNull = "is";
+exports.isNotNull = "no";
