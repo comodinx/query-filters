@@ -11,15 +11,15 @@
     "lint": "eslint --fix ./core ./tests",
     "test": "NODE_ENV=testing node --import tsx --test tests/**/*.test.ts"
   },
-  "homepage": "https://gitlab.com/comodinx/query-filters#readme",
+  "homepage": "https://github.com/comodinx/query-filters#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/comodinx/query-filters.git"
+    "url": "git+https://github.com/comodinx/query-filters.git"
   },
   "author": "Milo Molina Developer",
   "license": "ISC",
   "bugs": {
-    "url": "https://gitlab.com/comodinx/query-filters/issues"
+    "url": "https://github.com/comodinx/query-filters/issues"
   },
   "keywords": [
     "query",
