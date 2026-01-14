@@ -36,7 +36,54 @@ parser.parse('active eq 1,description li %casa,description eq depto');
 // { "active": { "eq": "1" }, "description": { "li": "%casa", "eq": "depto" } }
 ```
 
-### Operators
+## Logical operators and groups
+
+### AND
+- Default operator
+- Represented by `,`
+
+```txt
+active eq 1,description li %casa
+```
+
+### OR
+- Represented by `|`
+
+```txt
+active eq 1|description li %casa
+```
+
+### Groups
+- Represented by `(` and `)`
+
+```txt
+active eq 1,(description li %casa|description eq depto)
+```
+
+### Precedence
+- `AND` has higher precedence than `OR`
+- Use groups to control evaluation order
+
+```txt
+active eq 1,description li %casa|age ge 18
+active eq 1,(description li %casa|age ge 18)
+```
+
+### Parsed result example
+```js
+parser.parse('active eq 1,(deleted_at is null|age ge 18)');
+/*
+{
+  active: { eq: 1 },
+  or: [
+    { deleted_at: { is: 'null' } },
+    { age: { ge: 18 } }
+  ]
+}
+*/
+```
+
+## Operators
 | Name | Example                | Description                                                   |
 |:-----|:-----------------------|:--------------------------------------------------------------|
 | eq   | id eq 1                | Check equality. id = 1                                        |
@@ -54,93 +101,33 @@ parser.parse('active eq 1,description li %casa,description eq depto');
 | is   | deleted_at is null     | Check if it is null.                                          |
 | no   | deleted_at is not null | Check if it is not null.                                      |
 
-### Configurations
-| Name            | Type               | Default                                                                 | Description                                                        |
-|:----------------|:-------------------|:------------------------------------------------------------------------|:-------------------------------------------------------------------|
-| separator       | string             | ","                                                                     | Filter separator.                                                  |
-| key             | string             | "[A-Za-z0-9_]+"                                                         | String with RegExp format for match key on filters.                |
-| value           | string             | ".+"                                                                    | String with RegExp format for match value on filters.              |
-| operators       | array              | ['eq','ne','gt','ge','lt','le','li','nl','in','ni','be','nb','is','ns'] | Operators known to the parser.                                     |
-| operatorPrefix  | string             | " "                                                                     | Operator prefix in the string filter.                              |
-| operatorSuffix  | string             | " "                                                                     | Operator suffix in the string filter.                              |
-| operatorFlags   | string             | "i"                                                                     | Operator regexp flag.                                              |
-| mapOperator     | object or function | null                                                                    | Mapper used to replace operators.                                  |
-| mapValue        | function           | null                                                                    | Mapper used to replace values.                                     |
-| mapValueFormat  | function           | null                                                                    | Mapper used to replace values <i>only on <b>format</b> method.</i> |
-| mapValueParse   | function           | null                                                                    | Mapper used to replace values <i>only on <b>parse</b> method.</i>  |
-| mapKey          | object or function | null                                                                    | Mapper used to replace keys.                                       |
-| mapKeyFormat    | object or function | null                                                                    | Mapper used to replace keys <i>only on <b>format</b> method.</i>   |
-| mapKeyParse     | object or function | null                                                                    | Mapper used to replace keys <i>only on <b>parse</b> method.</i>    |
-| separatorGroups | string             | ";"                                                                     | Filter group separator. Example "id in [1;2;3]"                    |
+## Configurations
+| Name            | Type   | Default                                           | Description                                      |
+|:----------------|:-------|:--------------------------------------------------|:-------------------------------------------------|
+| logicals        | object | `{ or: '|', and: ',' }`                           | Logical operators configuration.                 |
+| key             | string | `"[A-Za-z0-9_]+"`                                 | RegExp string for matching keys.                 |
+| value           | string | `".+"`                                            | RegExp string for matching values.               |
+| operators       | array  | `['eq','ne','gt','ge','lt','le','li','nl','in','ni','be','nb','is','no']` |
+| operatorPrefix  | string | `" "`                                             | Operator prefix.                                 |
+| operatorSuffix  | string | `" "`                                             | Operator suffix.                                 |
+| operatorFlags   | string | `"i"`                                             | Operator regexp flag.                            |
+| separatorGroups | string | `";"`                                             | List values separator.                           |
+| groups          | object | `{ start: '(', end: ')' }`                        | Conditions group delimiters.                     |
 
-#### Configuration examples
-```js
-const parser = new Parser({
-  separator: '---'
-});
+## Format
 
-parser.parse('active eq 1---description li %casa');
-// { "active": { "eq": "1" }, "description": { "li": "%casa" } }
-```
-
-```js
-const parser = new Parser({
-  operators: Parser.defaults.operators.concat(['my-operator'])
-});
-
-parser.parse('active eq 1,description my-operator casa');
-// { "active": { "eq": "1" }, "description": { "my-operator": "casa" } }
-```
-
-#### Configuration mapper
-
-Inspired to use in combination with **@comodinx/sequelize**
-
-```js
-const { Parser, Mappers } = require('@comodinx/query-filters');
-const parser = new Parser({
-  mapper: Mappers.SQL
-});
-
-parser.parse('active eq 1,description li %casa');
-// { "active": { "=": "1" }, "description": { "LIKE": "%casa" } }
-```
-
-Complete example with **@comodinx/sequelize**
-```js
-const { Database, Query } = require('@comodinx/sequelize');
-const { Parser, Mappers } = require('@comodinx/query-filters');
-const db = new Database({
-  host: 'localhost',
-  user: 'myuser',
-  password: 'mypass',
-  database: 'mydbname'
-});
-const parser = new Parser({
-  mapper: Mappers.SQL
-});
-
-const where = parser.parse('active eq 1,description li %nicolas');
-const query = Query.select('users', { where });
-// "SELECT * FROM users WHERE active = '1' AND description LIKE '%nicolas'"
-
-db.query(query);
-// array<user models>
-```
-
-### Format
 ```js
 const parser = new Parser();
 
 parser.format({
-  active: {
-    eq: "1"
-  },
-  description: {
-    li: "%casa"
-  }
+  active: { eq: 1 },
+  description: { li: '%casa' },
+  or: [
+    { deleted_at: { is: 'null' } },
+    { age: { ge: 18 } }
+  ]
 });
-// "active eq 1,description li %casa"
+// "active eq 1,description li %casa,(deleted_at is null|age ge 18)"
 ```
 
 ## Tests
