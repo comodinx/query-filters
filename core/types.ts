@@ -1,7 +1,10 @@
 export type ParserOperator = string | symbol;
 
 export type ParserResultKey = string | number | symbol;
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type ParserResultValue = any;
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type ParserResult = Record<ParserResultKey, ParserResultValue>;
 
