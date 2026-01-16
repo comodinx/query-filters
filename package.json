@@ -1,6 +1,6 @@
 {
   "name": "@comodinx/query-filters",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "@comodinx/query-filters is a module for parsing filters in string to object.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

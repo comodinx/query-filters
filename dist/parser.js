@@ -254,7 +254,8 @@ class Parser {
         if (!parsed) {
             return { skip: true };
         }
-        const [_, key, operator, value] = parsed;
+        const [_, key, op, value] = parsed;
+        const operator = op.trim();
         const mappedKey = this.mapKey(key, operator, constants_1.methodParse);
         return {
             [mappedKey]: {
